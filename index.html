@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine, Areej 💖</title>
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        overflow:hidden;
+        background: radial-gradient(circle, #ffd6e0, #ff9bb3, #ff637b);
+    }
+    .card{
+        position:relative;
+        background: rgba(255,255,255,0.95);
+        padding:50px 60px;
+        border-radius:25px;
+        text-align:center;
+        box-shadow:0 20px 50px rgba(0,0,0,0.3);
+        z-index:10;
+        animation:popIn 1s ease;
+    }
+    h1{
+        font-size:2.4rem;
+        color:#e63946;
+        margin-bottom:40px;
+        background: linear-gradient(45deg,#ff4d6d,#ffb3c6);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+    }
+    .buttons{
+        position:relative;
+        height:100px;
+    }
+    button{
+        padding:14px 38px;
+        font-size:1.2rem;
+        border:none;
+        border-radius:50px;
+        cursor:pointer;
+        transition:all 0.3s ease;
+    }
+    #yesBtn{
+        background:#ff4d6d;
+        color:white;
+        box-shadow:0 10px 25px rgba(255,77,109,0.5);
+        animation:glow 1.5s infinite;
+    }
+    #noBtn{
+        background:#adb5bd;
+        color:white;
+        position:absolute;
+        top:0;
+        right:0;
+        border-radius:50px;
+        box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    }
+    .message{
+        display:none;
+        margin-top:25px;
+        font-size:1.25rem;
+        background: linear-gradient(45deg,#ff4d6d,#ffb3c6);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+        line-height:1.6;
+        animation:fadeIn 1.2s ease;
+    }
+    @keyframes glow{
+        0%,100%{box-shadow:0 0 10px #ff4d6d;}
+        50%{box-shadow:0 0 25px #ff4d6d;}
+    }
+    @keyframes popIn{
+        from{transform:scale(0.6);opacity:0;}
+        to{transform:scale(1);opacity:1;}
+    }
+    @keyframes fadeIn{
+        from{opacity:0;transform:translateY(15px);}
+        to{opacity:1;transform:translateY(0);}
+    }
+    .sparkle{
+        position:absolute;
+        width:5px;
+        height:5px;
+        background: #fff;
+        border-radius:50%;
+        opacity:0.8;
+        animation:float 5s linear infinite;
+    }
+    @keyframes float{
+        from{transform:translateY(0) translateX(0);}
+        to{transform:translateY(-110vh) translateX(30px);}
+    }
+    .heart{
+        position:absolute;
+        font-size:20px;
+        animation:floatHeart 6s linear infinite;
+        opacity:0.8;
+    }
+    @keyframes floatHeart{
+        from{transform:translateY(0);}
+        to{transform:translateY(-110vh);}
+    }
+    .firework{
+        position:absolute;
+        width:8px;
+        height:8px;
+        border-radius:50%;
+        animation:explode 0.8s ease-out forwards;
+    }
+    @keyframes explode{
+        to{transform:translate(var(--x), var(--y)) scale(0); opacity:0;}
+    }
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_9c1cfe08f4.mp3" type="audio/mpeg">
+</audio>
+<audio id="popSound">
+    <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h1>Will you be my Valentine, Areej? 💖</h1>
+    <div class="buttons">
+        <button id="yesBtn">Yes 💘</button>
+        <button id="noBtn">No 🙈</button>
+    </div>
+    <div class="message" id="loveMessage">
+        Areej 💕<br>
+        You are my favorite hello,<br>
+        my safest place,<br>
+        and my forever yes. 💖<br><br>
+        Happy Valentine’s Day, my love 💞
+    </div>
+</div>
+
+<script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("loveMessage");
+    const music = document.getElementById("bgMusic");
+    const popSound = document.getElementById("popSound");
+
+    // play music on first tap
+    document.body.addEventListener("click",()=>{music.play()},{once:true});
+
+    // No button movement
+    noBtn.addEventListener("mouseenter",()=>{
+        const maxX=window.innerWidth-noBtn.offsetWidth;
+        const maxY=window.innerHeight-noBtn.offsetHeight;
+        const randomX=Math.random()*maxX;
+        const randomY=Math.random()*maxY;
+        noBtn.style.left=randomX+"px";
+        noBtn.style.top=randomY+"px";
+    });
+
+    // Yes button click
+    yesBtn.addEventListener("click",()=>{
+        message.style.display="block";
+        popSound.play();
+        createFireworks();
+    });
+
+    // Floating hearts
+    function createHeart(){
+        const heart=document.createElement("div");
+        heart.className="heart";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=Math.random()*15+15+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),6000);
+    }
+    setInterval(createHeart,300);
+
+    // Fireworks
+    function createFireworks(){
+        for(let i=0;i<40;i++){
+            const fw=document.createElement("div");
+            fw.className="firework";
+            fw.style.left="50%";
+            fw.style.top="50%";
+            fw.style.background=`hsl(${Math.random()*360}, 100%, 60%)`;
+            fw.style.setProperty("--x",(Math.random()*300-150)+"px");
+            fw.style.setProperty("--y",(Math.random()*300-150)+"px");
+            document.body.appendChild(fw);
+            setTimeout(()=>fw.remove(),800);
+        }
+    }
+
+    // Sparkles in background
+    function createSparkle(){
+        const s=document.createElement("div");
+        s.className="sparkle";
+        s.style.left=Math.random()*100+"vw";
+        s.style.width=s.style.height=(Math.random()*4+2)+"px";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),5000);
+    }
+    setInterval(createSparkle,200);
+</script>
+
+</body>
+  </html>
